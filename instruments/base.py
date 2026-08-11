@@ -45,7 +45,7 @@ class Option():
 	def payoff(self, spot_at_maturity: float) -> float:
 		if self.option_type == OptionType.CALL:
 			return max(spot_at_maturity - self.K, 0.0)
-		else: # Puts
+		else:
 			return max(self.K - spot_at_maturity, 0.0)
 			
 	# Attach Pricing Engine
@@ -84,6 +84,7 @@ class Option():
 			raise RuntimeError("No pricing engine attached; call attach_engine() first.")
 		return self.engine.calculate_rho(self)
 	
+	# String Representation
 	def __repr__(self) -> str:
-		return (f"{self.__class__.__name__}(S={self.S}, K={self.K}, T={self.T}, r={self.r}, σ={self.sigma}, type={self.option_type.name}, exercise={self.exercise_type.name})")
+		return (f"{self.__class__.__name__}(S={self.S}, K={self.K}, T={self.T}, r={self.r}, σ={self.sigma}, type={self.option_type.name}, exercise={self.exercise_type.name}, engine={self.engine})")
 
